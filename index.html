@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cam-Mart | Supermarket POS</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+
+<body>
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="#" class="brand">
+            <span class="brand-icon"><i class="bx bx-store"></i></span>
+            <span>Cam<span class="brand-green">Mart</span></span>
+        </a>
+
+        <p class="menu-label">MAIN MENU</p>
+        <nav class="navigation">
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <i class="bx bx-grid-alt"></i> Dashboard
+            </a>
+            <a href="#" class="nav-link" data-page="pos">
+                <i class="bx bx-cart"></i> Point of Sale
+            </a>
+            <a href="#" class="nav-link" data-page="products">
+                <i class="bx bx-package"></i> Products
+            </a>
+            <a href="#" class="nav-link" data-page="inventory">
+                <i class="bx bx-box"></i> Inventory
+            </a>
+            <a href="#" class="nav-link" data-page="sales">
+                <i class="bx bx-receipt"></i> Sales History
+            </a>
+        </nav>
+
+        <p class="menu-label">MANAGEMENT</p>
+        <nav class="navigation">
+            <a href="#" class="nav-link" data-page="customers">
+                <i class="bx bx-user"></i> Customers
+            </a>
+            <a href="#" class="nav-link" data-page="reports">
+                <i class="bx bx-bar-chart-alt-2"></i> Reports
+            </a>
+            <a href="#" class="nav-link" data-page="settings">
+                <i class="bx bx-cog"></i> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">AD</div>
+                <div>
+                    <strong>Admin User</strong>
+                    <small>Store Manager</small>
+                </div>
+                <i class="bx bx-dots-vertical-rounded"></i>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p id="page-subtitle">Welcome back! Here's your store overview.</p>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="store-status">
+                    <span class="status-dot"></span> Store Open
+                </span>
+
+                <button class="icon-button" aria-label="Notifications">
+                    <i class="bx bx-bell"></i>
+                </button>
+
+                <button class="primary-button" id="new-sale">
+                    <i class="bx bx-plus"></i> New Sale
+                </button>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard-page" class="page">
+            <!-- DASHBOARD HERO BACKGROUND -->
+<div class="dashboard-hero">
+    <div class="dashboard-hero-overlay">
+        <span class="hero-eyebrow">WELCOME TO CAM-MART</span>
+
+        <h2>Shopping Made Smarter.</h2>
+
+        <p>
+            Manage your products, sales and inventory
+            in one place.
+        </p>
+
+        <button class="hero-action"
+                type="button"
+                data-page="pos">
+            Start a Sale
+            <i class="bx bx-right-arrow-alt"></i>
+        </button>
+    </div>
+</div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Sales</span>
+                        <span class="stat-icon green">
+                            <i class="bx bx-dollar"></i>
+                        </span>
+                    </div>
+                    <h2 id="stat-sales">$0.00</h2>
+                    <small class="positive">Today's revenue</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Transactions</span>
+                        <span class="stat-icon blue">
+                            <i class="bx bx-receipt"></i>
+                        </span>
+                    </div>
+                    <h2 id="stat-transactions">0</h2>
+                    <small>Completed sales</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Products</span>
+                        <span class="stat-icon orange">
+                            <i class="bx bx-package"></i>
+                        </span>
+                    </div>
+                    <h2 id="stat-products">0</h2>
+                    <small>Active products</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-top">
+                        <span>Low Stock</span>
+                        <span class="stat-icon red">
+                            <i class="bx bx-error-circle"></i>
+                        </span>
+                    </div>
+                    <h2 id="stat-low-stock">0</h2>
+                    <small>Products need restocking</small>
+                </article>
+            </div>
+
+            <div class="dashboard-grid">
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Common store operations</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <button class="quick-action" data-page="pos">
+                            <strong>New Sale</strong>
+                            <small>Start checkout</small>
+                        </button>
+
+                        <button class="quick-action" data-page="products">
+                            <strong>Products</strong>
+                            <small>Manage products</small>
+                        </button>
+
+                        <button class="quick-action" data-page="inventory">
+                            <strong>Inventory</strong>
+                            <small>Check stock</small>
+                        </button>
+
+                        <button class="quick-action" data-page="sales">
+                            <strong>Sales History</strong>
+                            <small>View transactions</small>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Low Stock Alerts</h3>
+                            <p>Items that need attention</p>
+                        </div>
+                    </div>
+                    <div id="low-stock-list" class="stock-alerts"></div>
+                </article>
+            </div>
+
+            <article class="panel recent-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Recent Transactions</h3>
+                        <p>Your latest sales</p>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Invoice</th>
+                                <th>Date</th>
+                                <th>Items</th>
+                                <th>Cashier</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-sales"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+        <!-- POINT OF SALE -->
+        <section id="pos-page" class="page hidden">
+            <div class="pos-layout">
+
+                <div class="products-area">
+                    <div class="pos-toolbar">
+                        <div class="search-box">
+                            <i class="bx bx-search"></i>
+                            <input
+                                id="product-search"
+                                type="search"
+                                placeholder="Search products or scan barcode..."
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <button
+                            class="icon-button"
+                            id="barcode-focus"
+                            title="Focus barcode search"
+                        >
+                            <i class="bx bx-barcode-reader"></i>
+                        </button>
+                    </div>
+
+                    <!-- PRODUCT CATEGORIES -->
+                    <div class="category-list" id="category-list">
+                        <button class="category-chip active" data-category="All">
+                            All Products
+                        </button>
+                        <button class="category-chip" data-category="Beverages">
+                            Beverages
+                        </button>
+                        <button class="category-chip" data-category="Dairy">
+                            Dairy
+                        </button>
+                        <button class="category-chip" data-category="Snacks">
+                            Snacks
+                        </button>
+                        <button class="category-chip" data-category="Fruits">
+                            Fruits
+                        </button>
+                        <button class="category-chip" data-category="Vegetables">
+                            Vegetables
+                        </button>
+                        <button class="category-chip" data-category="Groceries">
+                            Groceries
+                        </button>
+                        <button class="category-chip" data-category="Household">
+                            Household
+                        </button>
+                    </div>
+
+                    <div class="product-grid" id="product-grid"></div>
+                </div>
+
+                <!-- CART -->
+                <aside class="cart-panel">
+                    <div class="cart-heading">
+                        <div>
+                            <h2>Current Order</h2>
+                            <p><span id="cart-count">0</span> items in cart</p>
+                        </div>
+
+                        <button class="icon-button" id="clear-cart" title="Clear cart">
+                            <i class="bx bx-trash"></i>
+                        </button>
+                    </div>
+
+                    <div class="customer-select">
+                        <i class="bx bx-user"></i>
+                        <select id="customer-select"><option value="1">Walk-in Customer</option></select>
+                    </div>
+
+                    <div class="cart-items" id="cart-items">
+                        <div class="empty-cart">
+                            <i class="bx bx-cart"></i>
+                            <p>Your cart is empty</p>
+                            <small>Add products to start a sale</small>
+                        </div>
+                    </div>
+
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <strong id="subtotal">$0.00</strong>
+                        </div>
+
+                        <div class="summary-row discount-row">
+                            <label for="discount">Discount</label>
+                            <div class="discount-input">
+                                <span>$</span>
+                                <input
+                                    id="discount"
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    value="0"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="summary-row total-row">
+                            <span>Total</span>
+                            <strong id="total">$0.00</strong>
+                        </div>
+
+                        <button class="checkout-button" id="checkout" disabled>
+                            Proceed to Payment
+                            <i class="bx bx-right-arrow-alt"></i>
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- MANAGEMENT PAGES -->
+        <section id="management-page" class="page hidden">
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3 id="management-title">Products</h3>
+                        <p id="management-description">Manage your supermarket</p>
+                    </div>
+                </div>
+
+                <div id="management-content"></div>
+            </article>
+        </section>
+
+    </main>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-backdrop hidden" id="payment-modal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <h2>Complete Payment</h2>
+                <p>Confirm payment for this order</p>
+            </div>
+
+            <button class="icon-button" id="close-payment">
+                <i class="bx bx-x"></i>
+            </button>
+        </div>
+
+        <div class="payment-total">
+            <span>Amount Due</span>
+            <strong id="payment-total">$0.00</strong>
+        </div>
+
+        <label class="field-label" for="payment-method">
+            Payment Method
+        </label>
+
+        <select id="payment-method" class="form-control">
+            <option value="Cash">Cash</option>
+            <option value="Card">Credit / Debit Card</option>
+            <option value="QR">QR Payment</option>
+        </select>
+
+        <div id="cash-section">
+            <label class="field-label" for="cash-received">
+                Cash Received
+            </label>
+
+            <input
+                id="cash-received"
+                class="form-control"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Enter amount"
+            >
+
+            <div class="change-row">
+                <span>Change</span>
+                <strong id="change-due">$0.00</strong>
+            </div>
+        </div>
+
+        <button class="checkout-button" id="confirm-payment">
+            Confirm Payment
+        </button>
+    </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="modal-backdrop hidden" id="receipt-modal">
+    <div class="modal receipt-modal">
+        <div id="receipt-content"></div>
+
+        <div class="receipt-actions">
+            <button class="secondary-button" id="close-receipt">
+                Close
+            </button>
+
+            <button class="primary-button" id="print-receipt">
+                <i class="bx bx-printer"></i> Print Receipt
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST MESSAGE -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
